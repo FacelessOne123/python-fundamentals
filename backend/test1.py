@@ -1,23 +1,32 @@
-def calculate (a , b , operation):
-    if operation == "+":
-        return a + b
-    elif operation == "-":
-        return a - b
-    elif operation == "/":
-        if b == 0:
-         return "Error"
-        else:
-         return a / b
-    elif operation == "*":
-         return a * b
+def calculate (fnum, snum, operation):
+ if operation == "+":
+    return fnum + snum
+ elif operation == "-":
+    return fnum - snum
+ elif operation == "/":
+   if snum == 0:
+     return "error"
+   else:
+     return fnum / snum
+ elif operation == "*":
+   return fnum * snum
+ else:
+   return "Unknown operation"
+
+while True:
+ try:
+    fnum = int(input("Enter first number: "))
+    print("First number is: ")
+ except ValueError:
+    print("Thats not a number")
+    break
+ try:
+  snum = int(input("Enter second number: "))
+  print("Second number is: ")
+ except ValueError:
+  print("Thats not a number")
+
+ operator = input("Enter operator: +,-,/,*")
 
 
-
-
-
-
-
-
-
-print(calculate(10,5, "+")) # print 15
-print(calculate(10,0, "/")) # print error
+ print(calculate(fnum,snum, operator))
