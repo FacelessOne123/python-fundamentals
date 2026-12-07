@@ -15,27 +15,23 @@ def calculate(fnum,snum,operation):
 
 while True:
    try:
-      fnum = int(input("Enter First Number: "))
+      fnum = float(input("Enter First Number: "))
    except ValueError:
        print("Not a valid number!") 
        continue
-   try:
-       snum = int(input("Enter Second Number: "))
-   except ValueError:
-       print("Not a valid number!")
-       continue
-   try:
-       operation = input("Enter Operation: ")
-       print(calculate(fnum,snum,operation))
-   except ValueError:
-       print("Not a operator!")
-   try:
-        operation = input("Enter Choice: ")
-        if operation == "continue":
-            continue
-        else:
-            break
-   except ValueError:
-       print("Error")
-   
+   while True:
+        try:
+           snum = float(input("Enter Second Number:" ))
+           break
+        except ValueError:
+           print("Not a valid number!")
+
+           
+   operation = input("Enter an Operator: ")
+   print (calculate(fnum,snum,operation))
+   choice = input("Enter Choice: ")
+   if choice == "y":
+    continue
+   else:
+    break
 
