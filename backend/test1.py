@@ -1,32 +1,30 @@
-def calculate (fnum, snum, operation):
- if operation == "+":
-    return fnum + snum
- elif operation == "-":
-    return fnum - snum
- elif operation == "/":
-   if snum == 0:
-     return "error"
-   else:
-     return fnum / snum
- elif operation == "*":
-   return fnum * snum
- else:
-   return "Unknown operation"
+def calculate(fnum,snum,operation):
+    if operation == "+":
+        return fnum + snum
+    elif operation == "-":
+        return fnum - snum
+    elif operation == "*":
+        return fnum * snum
+    elif operation == "/":
+        if snum == 0:
+            return "Error Cannot divide by 0"
+        else:
+            return fnum / snum
+    else:
+        return "Unknown Operation"
 
 while True:
- try:
-    fnum = int(input("Enter first number: "))
-    print("First number is: ")
- except ValueError:
-    print("Thats not a number")
-    break
- try:
-  snum = int(input("Enter second number: "))
-  print("Second number is: ")
- except ValueError:
-  print("Thats not a number")
+   try:
+      fnum = int(input("Enter First Number: "))
+   except ValueError:
+       print("Not a valid number!") 
+   try:
+       snum = int(input("Enter Second Number: "))
+   except ValueError:
+       print("Not a valid number!")
+   try:
+       operation = input("Enter Operation: ")
+   except ValueError:
+       print("Not a operator!")
+   print(calculate(fnum,snum,operation))
 
- operator = input("Enter operator: +,-,/,*")
-
-
- print(calculate(fnum,snum, operator))
