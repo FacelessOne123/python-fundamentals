@@ -1,4 +1,4 @@
-def calculate(fnum,snum,operation):
+def calculate(fnum, snum, operation):
     if operation == "+":
         return fnum + snum
     elif operation == "-":
@@ -13,25 +13,32 @@ def calculate(fnum,snum,operation):
     else:
         return "Unknown Operation"
 
+
 while True:
-   try:
-      fnum = float(input("Enter First Number: "))
-   except ValueError:
-       print("Not a valid number!") 
-       continue
-   while True:
+    while True:
+     try:
+        fnum = float(input("Enter First Number: "))
+        break
+     except ValueError:
+        print("Not a valid number!")
+    while True:
         try:
-           snum = float(input("Enter Second Number:" ))
-           break
+            snum = float(input("Enter Second Number:"))
+            break
         except ValueError:
-           print("Not a valid number!")
+            print("Not a valid number!")
+    while True:
+      operation = input("Enter an Operator: ")
+      if operation in ["+", "-", "/", "*"]:
+       break
+      else:
+         print("Choose in +,-,/,*")
+      
+    print(calculate(fnum, snum, operation))
+    choice = input("Again? Y/N: ").upper()
+    if choice == "Y":
+       continue
+    else:
+       break
 
-           
-   operation = input("Enter an Operator: ")
-   print (calculate(fnum,snum,operation))
-   choice = input("Enter Choice: ")
-   if choice == "y":
-    continue
-   else:
-    break
-
+    
